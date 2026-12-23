@@ -495,7 +495,8 @@ Spacing for N buttons across a card of width W with 40 px edges and 35 px gaps:
 "exit":  {"type": "fade", "ms": 300}
 ```
 
-- `type`: `slide` (default), `fade`, `scale` (from 0.8 to 1, with fade), `none`. All types fade.
+- `type`: `slide` (default), `fade`, `scale` (from 0.8 to 1, with fade), `lift`, `none`.
+- `lift` rises by 22% of the panel height (up to 56 px) while fading in and scaling from 94% to 100%. Exit reverses the motion.
 - `from` (slide only): `top`, `bottom`, `left`, `right`. Default follows the anchor: `*-right` from the right, `*-left`
   from the left, `bottom*` from the bottom, otherwise from the top.
 - The slide happens inside the message's own window. It wipes in from the window's edge, not from the screen edge.
