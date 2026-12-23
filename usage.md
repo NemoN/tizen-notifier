@@ -806,6 +806,8 @@ The same request works on both builds; unsupported parts become warnings.
 Set `TIZEN55_TVS="living_room"` in `build.env` and rebuild for that TV. This selects the existing
 `tizen50` target and shared window with both `TIZEN5` and `TIZEN55` defined. If a name appears in both
 lists, the 5.5 option wins. Other builds keep their existing settings.
+The 5.5 build keeps the resize on resume but skips the extra resize 500 ms after showing a notification.
+If the first notification stays invisible on your TV, use the standard Tizen 5 build to retain both resizes.
 
 - A plain `box` with `shadow.blur: 0`, zero spread and square corners uses the TV's native box shadow
   when available. `text_shadow` uses the older `TextLabel.Shadow` property map.
