@@ -96,6 +96,9 @@ namespace TizenNotifier
 #if TIZEN55
             // Keep the original spec for focus restore, layout and child placement.
             var style = type == "box" ? Effects55.Decorate(n, v, spec, w, h, warn) : spec;
+            // Media.Prepare resolves icons and graphs to local SVGs before building the view.
+            if (type == "image" && v is ImageView svg && Json.S(spec, "src")?.EndsWith(".svg", StringComparison.OrdinalIgnoreCase) == true)
+                Effects55.WatchSvg(n, svg);
             Apply(n, v, style, warn, false);
 #else
             Apply(n, v, spec, warn, false);

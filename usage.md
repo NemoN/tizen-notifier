@@ -813,6 +813,10 @@ If the first notification stays invisible on your TV, use the standard Tizen 5 b
   when available. `text_shadow` uses the older `TextLabel.Shadow` property map.
 - For a rounded background or a soft shadow the app draws a cached SVG behind the children. Overlapping
   shapes approximate blur. This leaves camera images and other children rectangular.
+- Before a non-interactive notification enters, the app waits for its SVG backgrounds and icons to
+  report `ResourceReady`. The display duration starts with the entrance. The app proceeds after about
+  350 ms if an event is missing. Check `svg-enter` in `GET /log` for the ready count and wait time.
+  Buttons, live video frames and in-place updates do not wait for an entrance.
 - The SVG is static. Resend `/notify` with the same ID to change its size, background or shadow.
   Buttons, gradients, animated background colors and image clipping wrappers skip the SVG path.
 - `POST /selftest` checks `shadow`, `text_shadow` and `panel_svg`. These checks exercise the setters

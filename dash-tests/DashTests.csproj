@@ -10,6 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="*.cs" />
+    <Compile Include="../src/SvgEntrance.cs" Link="SvgEntrance.cs" />
     <Compile Include="../src/PanelSvg.cs" Link="PanelSvg.cs" />
     <Compile Include="../src/Json.cs" Link="Json.cs" />
     <Compile Include="../src/Dash/*.cs" LinkBase="Dash" />

@@ -49,12 +49,19 @@ namespace TizenNotifier
             return (Channel(c.R) << 24) | (Channel(c.G) << 16) | (Channel(c.B) << 8) | Channel(c.A);
         }
 
+        public static void WatchSvg(Note note, ImageView image)
+        {
+            var ready = note.Entrance?.Track();
+            if (ready != null) image.ResourceReady += (sender, args) => ready();
+        }
+
         public static void Panel(Note n, View parent, Spec s, int w, int h, double radius, Spec shadow)
         {
             var (svg, pad) = PanelSvg.Draw(w, h, radius, Pack(Build.Col(Json.Get(s, "bg"))),
                 shadow, Pack(Build.Col(Json.Get(shadow, "color") ?? "#000000aa")));
             var file = Media.Resolve(Svg.DataUri(svg), n.Files, false);
             var image = new ImageView { Position = Build.Ps(-pad, -pad), Size = Build.Sz(w + 2 * pad, h + 2 * pad) };
+            WatchSvg(n, image);
             Build.SetImage(image, file, new Spec { ["fit"] = "fill" });
             parent.Add(image);
         }
